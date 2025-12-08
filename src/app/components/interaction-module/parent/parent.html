@@ -1,0 +1,7 @@
+<h2>Parent (@output)</h2>
+{{ moyenne }}
+@for (nom of noms; track $index) {
+    <div>
+        <app-child [nom]="nom" (sendNote)="calculerMoyenne($event)"></app-child>
+    </div>
+}

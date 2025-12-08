@@ -1,0 +1,22 @@
+<h2>Primeur</h2>
+<h3>Panier : {{ total }}€</h3>
+@for (p of produits; track $index) {
+    <app-produit [produit]="p" (sendQte)="ajoutPanier($index)"></app-produit>
+}
+
+<form #form="ngForm" (ngSubmit)="ajouter(form)">
+    <div>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" [(ngModel)]="produit.nom" required>
+    </div>
+    <div>
+        <label for="prix">Prix</label>
+        <input type="number" id="prix" name="prix" [(ngModel)]="produit.prix" required>
+    </div>
+    <div>
+        <label for="quantite">Quantité</label>
+        <input type="number" id="quantite" name="quantite" [(ngModel)]="produit.quantite" required>
+    </div>
+
+    <button>Ajouter</button>
+</form>

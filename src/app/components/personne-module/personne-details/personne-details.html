@@ -1,0 +1,3 @@
+<h2>{{ personne().prenom }} {{ personne().nom }}</h2>
+
+<app-personne-form [personne]="personne()" (sendPersonne)="update()"></app-personne-form>

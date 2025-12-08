@@ -1,0 +1,44 @@
+<h2>Formulaire réactif (Sans formBuilder)</h2>
+
+<form [formGroup]="personneForm">
+
+    <div>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" formControlName="nom">
+        @if (nom.errors) {
+        @if (nom.errors['required']) {
+        <span>Ce champ est obligatoire</span>
+        } @else {
+        Ce champ doit commencer par une majuscule et contenir entre 3 et 30 lettres et espaces
+        }
+        }
+
+    </div>
+    <div>
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" formControlName="prenom">
+        @if (prenom.errors) {
+        @if (prenom.errors['required']) {
+        <span>Ce champ est obligatoire</span>
+        } @else {
+        Ce champ doit commencer par une majuscule et contenir entre 3 et 30 lettres et espaces
+        }
+        }
+    </div>
+    <div>
+        <label for="age">Age</label>
+        <input type="number" id="age" formControlName="age">
+        @if (age.errors) {
+        <span>Ce champ est obligatoire</span>
+        }
+    </div>
+    <div>
+        <button (click)="afficher()" [disabled]="personneForm.invalid">Afficher</button>
+    </div>
+
+</form>
+<ul>
+    @for (p of personnes; track $index) {
+    <li>{{ p.nom }} {{ p.prenom }}</li>
+    }
+</ul>

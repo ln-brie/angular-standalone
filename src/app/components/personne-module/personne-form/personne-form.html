@@ -1,0 +1,12 @@
+<form (submit)="validate()">
+    <div>
+        <input type="text" name="prenom" [(ngModel)]="personne.prenom" placeholder="prénom">
+    </div>
+    <div>
+        <input type="text" name="nom" [(ngModel)]="personne.nom" placeholder="nom">
+    </div>
+    <div>
+        <input type="number" name="age" [(ngModel)]="personne.age">
+    </div>
+    <button>Modifier</button>
+</form>

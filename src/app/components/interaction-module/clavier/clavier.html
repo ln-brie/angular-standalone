@@ -1,0 +1,10 @@
+<h2>
+    Clavier virtuel
+</h2>
+
+@for (char of lettres; track $index) {
+    <app-touche [char]="char" (displayChar)="write($event)"></app-touche>
+}
+<div>
+    <textarea>{{ texte }}</textarea>
+</div>

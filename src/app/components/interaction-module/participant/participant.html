@@ -1,0 +1,13 @@
+
+
+
+<form #form="ngForm" (ngSubmit)="send(form)">
+    <input type="text" name="contenu" [(ngModel)]="outmsg.contenu">
+</form>
+<ul>
+    @for (m of messages; track $index) {
+    <li>
+        {{ m.participant }} : {{ m.contenu }}
+    </li>
+    }
+</ul>

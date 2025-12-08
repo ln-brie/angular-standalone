@@ -1,0 +1,49 @@
+<h2>Commentaires</h2>
+
+<form [formGroup]="commentForm">
+
+    <div>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" formControlName="nom">
+
+    </div>
+    <div>
+        <label for="prenom">Prénom</label>
+        <input type="text" id="prenom" formControlName="prenom">
+    </div>
+    <div>
+        <button type="button" (click)="addComment()">Ajouter un commentaire</button>
+    </div>
+    <div formArrayName="commentaires">
+        @for (comment of commentaires.controls; track $index) {
+            <li [formGroupName]="$index">
+                <div>
+                    <label for="titre">Titre</label>
+                    <input type="text" formControlName="titre" >
+                </div>
+                <div>
+                    <label for="contenu">Contenu</label>
+                    <input type="text" formControlName="contenu" >
+                </div>
+                <div>
+                    <label for="categorie">Categorie</label>
+                    <input type="text" formControlName="categorie" >
+                </div>
+                <div>
+                    <button type="button" (click)="deleteComment($index)">Supprimer</button>
+                </div>
+            </li>
+        }
+        <button (click)="afficher()" >Afficher</button>
+    </div>
+</form>
+
+<ul>
+    @for (p of personnes; track $index) {
+    <li>{{ p.nom }} {{ p.prenom }}
+        @for (c of p.commentaires; track $index) {
+            {{ c.titre }} - {{ c.contenu}} - {{ c.categorie }}
+        }
+    </li>
+    }
+</ul>

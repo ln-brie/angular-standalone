@@ -1,0 +1,174 @@
+<p>{{ stagiaire | json }}</p>
+<ul>
+    <li>{{ stagiaire.num }}</li>
+    <li>{{ stagiaire['prenom'] }}</li>
+    <li>{{ stagiaire['nom'] }}</li>
+</ul>
+<ul>
+    <li>{{ stagiaire2.num }}</li>
+    <li>{{ stagiaire2['prenom'] ?? "prénom non défini" }}</li>
+    <li>{{ stagiaire2['nom'] }}</li>
+</ul>
+<ul>
+    <li>{{ numbers[0] }}</li>
+    <li>{{ numbers["1"] }}</li>
+    <li>{{ numbers['3'] }}</li>
+</ul>
+<h3>Interpoler une méthode (déconseillé)</h3>
+<p>
+    {{ afficherBonjour() }}
+</p>
+<h3>Property binding</h3>
+<p [textContent]="title"></p>
+<h3>Event binding</h3>
+<div>
+    <button (click)="alertBonjour()">Dire bonjour</button>
+</div>
+<div>
+    <button [disabled]="isDisabled" (click)="switchBtn()">Bouton 1</button>
+    <button [disabled]="!isDisabled" (click)="switchBtn()">Bouton 2</button>
+</div>
+<h4>Objet event</h4>
+<div>
+    <label for="text">Votre texte</label>
+    <input type="text" id="text" (input)="afficherTexte($event)">
+</div>
+<h2>Control flow syntax (cfs)</h2>
+<h3>Boucle for</h3>
+<ul>
+    @for (item of numbers; let i = $index; track i) {
+    <li>{{ $first }} : {{ $last }} : {{ $even }} : {{ $odd }} : {{ i }} : {{ item }}</li>
+    } @empty {
+    <li>Liste vide</li>
+    }
+</ul>
+
+<ul>
+    @for (item of stagiaires; track $index) {
+    <li>{{ item.nom }} {{ item.prenom }}</li>
+    } @empty {
+    <li>Pas de stagiaire</li>
+    }
+</ul>
+<h3>Conditions avec if</h3>
+@if (numbers[0] % 2 == 0) {
+<p>{{ numbers[0] }} est pair</p>
+} @else {
+<p>{{ numbers[0] }} est impair</p>
+}
+@if (numbers[1] % 2 == 0) {
+<p>{{ numbers[1] }} est pair</p>
+} @else {
+<p>{{ numbers[1] }} est impair</p>
+}
+
+@for (item of numbers; track $index) {
+@if (item % 2 == 0) {
+<p>{{ item }} est pair</p>
+} @else {
+<p>{{ item }} est impair</p>
+}
+}
+<ul>
+    @for (item of moyennes; track $index) {
+    @if (item < 10) { <li>Echec</li>
+        } @else if (item < 13) { <li>Moyen</li>
+            } @else if (item < 16) { <li>Bien</li>
+                } @else {
+                <li>Très bien</li>
+                }
+                }
+</ul>
+<ul>
+    @for (n of numbers; track $index) {
+    <li> {{ n }}
+
+        @switch (n) {
+        @case (1) {
+        un
+        }
+        @case (2) {
+        deux
+        }
+        @case (3) {
+        trois
+        }
+
+        @default {
+        autre
+        }
+        }</li>
+    }
+</ul>
+<h3>Exemple avec les directives structurelles de CommonModule</h3>
+<ul>
+    <li *ngFor="let elt of numbers">
+        {{ elt }}
+    </li>
+</ul>
+<h3>ngStyle</h3>
+<p [ngStyle]="{color: couleur, backgroundColor: bgCouleur}">
+    {{ title }}
+</p>
+<p [ngStyle]="style">
+    {{ title }}
+</p>
+<h3>ngClass</h3>
+<p [ngClass]="{ 
+  rouge: title.length > 10,
+  bleu: title.length <= 10,
+  gras : title.startsWith('a')
+  }">{{ title }}</p>
+
+@for (item of numbers; track $index) {
+<p [ngClass]="{
+    rouge: item % 2 == 0,
+    bleu: item % 2 != 0
+  }">{{ item }}</p>
+}
+
+<h2>Liens avec paramètres</h2>
+
+<h3>ParamMap</h3>
+
+<p>
+    <a [routerLink]="['/stagiaire', lastname, firstname]">
+        Lalalalalaaaaaa</a>
+</p>
+<h3>QueryParamMap</h3>
+<p>
+    <a [routerLink]="['/adresse']" [queryParams]="{cp: codePostal, ville}">
+        Visiter Angoulême</a>
+</p>
+
+<h2>Redirection depuis un .ts</h2>
+<div>
+    <button (click)="goToStagiaire()">
+        aller au composant stagiaire
+    </button>
+</div>
+<div>
+    <button (click)="goToAdresse()">
+        aller au composant adresse
+    </button>
+</div>
+
+<h2>Pipes (CommonModule)</h2>
+<p>{{ title | uppercase }}</p>
+<p>{{ auj | date:'d MMM y' | uppercase}}</p>
+<p>{{ title | getchar }}</p>
+<p>{{ title | getchar:3 }}</p>
+<ul>
+    @for (elt of tab | evenvalue; track $index) {
+        <li>{{elt}}</li>
+    }
+</ul>
+<div class="container mb-5">
+    <h2>NgRx</h2>
+    <div class="row">
+        <div class="col-6"><app-compteur/></div>
+        <div class="col-6"><app-compteur/></div>
+    </div>
+    
+    
+</div>

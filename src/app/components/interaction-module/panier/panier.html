@@ -1,0 +1,24 @@
+<h2>Panier</h2>
+
+
+
+<div class="container">
+    @for (p of produits; track $index) {
+       <button (click)="ajouterLigne(p)">{{ p.nom }}</button>
+    }
+</div>
+<div class="container">
+    @for (l of lignes; track $index) {
+        <div class="row">
+            <div class="col-6">
+                {{ l.produit.nom }} : {{ l.produit.prix|currency }}
+            </div>
+            <div class="col-6">
+                <button (click)="retirer($index)">-</button>
+               {{ l.quantite }}
+               <button (click)="ajouter($index)">+</button>
+               <i class="fa fa-trash-can" (click)="supprimer($index)"></i>
+            </div>
+        </div>
+    }
+</div>

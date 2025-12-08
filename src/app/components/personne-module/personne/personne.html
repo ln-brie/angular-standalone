@@ -1,0 +1,29 @@
+<h2 class="text-primary my-5">Gestion de personnes</h2>
+<h3 class="text-primary my-5">Ajouter une nouvelle personne</h3>
+
+<app-personne-form [personne]="personne" (sendPersonne)="ajouter()"></app-personne-form>
+
+<h3 class="text-primary my-5">Liste des personnes</h3>
+@if (erreur() == null) {
+<ul>
+    @for (p of personnes(); track $index) {
+    <li>
+        {{ p.nom }} {{ p.prenom }}
+        <button (click)="supprimer(p.id)" class="btn">
+            <i class="fa-solid fa-trash-can text-danger"></i>
+        </button>
+        <button (click)="details(p.id)" class="btn">
+            <i class="fa-solid fa-eye"></i>
+        </button>
+
+    </li>
+    } @empty {
+    <li class="text-danger">
+        Liste vide
+    </li>
+    }
+</ul>
+}
+@else {
+{{ erreur() }}
+}

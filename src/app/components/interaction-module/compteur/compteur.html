@@ -1,0 +1,10 @@
+
+<div>
+    <h3>Compteur {{ signe }}</h3>
+    <div>
+        <input type="number" [(ngModel)] = "add"> <button (click)="ajouter()">Ajouter</button>
+    </div>
+    <button (click)="decrement()">-</button>
+    {{ valeur }}
+    <button (click)="increment()">+</button>
+</div>

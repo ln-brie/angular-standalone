@@ -1,0 +1,20 @@
+<h2>Tchat</h2>
+
+<form #form="ngForm" (ngSubmit)="addParticipant(form)">
+    <input type="text" name="nom" [(ngModel)]="nom">
+</form>
+
+<ul>
+    @for (p of participants; track $index) {
+    <li>{{ p }}</li>
+    }
+</ul>
+
+<div>
+    <h3>Conversations</h3>
+    <hr>
+    @for (p of participants; track $index) {
+    <app-participant [participant]="p"></app-participant>
+    }
+
+</div>

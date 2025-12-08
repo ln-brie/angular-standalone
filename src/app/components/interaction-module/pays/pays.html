@@ -1,0 +1,11 @@
+<h2>Pays</h2>
+
+<div>
+    @for (elt of villes; track $index) {
+    {{ elt }}
+    }
+</div>
+
+@for (elt of villes; track $index) {
+    <app-ville [(ville)]="villes[$index]"></app-ville>
+}

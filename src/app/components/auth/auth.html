@@ -1,0 +1,15 @@
+<form (ngSubmit)="authenticate()">
+    <div>
+        <input type="text" name="username" [(ngModel)]="user.username" placeholder="username">
+    </div>
+    <div>
+        <input type="password" name="password" [(ngModel)]="user.password" placeholder="password">
+    </div>
+
+    <button>Se connecter</button>
+    @if(erreur() != '') {
+        <p class="text-danger">
+            {{ erreur() }}
+        </p>
+    }
+</form>
